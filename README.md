@@ -53,7 +53,7 @@ At its core, there are only two files: `insite.toml`, and `index.site`. The `ind
 
 ## Usage
 
-There are full instructions on how to install and use Insite in the [official documentation](https://hydle-research-group.github.io/insite/docs/). 
+There are full instructions on how to install and use Insite in the [official documentation](https://ktechhydle.github.io/insite/docs/). 
 
 Documentation is actively updated according to Insite, so expect changes on the regular.
 
