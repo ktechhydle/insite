@@ -6,7 +6,7 @@ use crate::{
     config::BuildConfig,
     error::{Error, LanguageError},
     lexer::{Location, Token, TokenKind},
-    parser::{Alignment, Command, Layout},
+    parser::{Command, Layout},
 };
 
 /// An Insite parser.
@@ -297,33 +297,18 @@ impl Parser {
         match value {
             "ld" => {
                 let layout = match self.expect_keyword()?.as_str() {
-                    "horizontal" => Layout::Horizontal,
-                    "vertical" => Layout::Vertical,
+                    "row" => Layout::Row,
+                    "column" => Layout::Column,
                     _ => {
                         return Err(Error::Language(LanguageError::new(
                             self.peek().location().to_owned(),
-                            "expected 'horizontal' or 'vertical' layout",
-                        )));
-                    }
-                };
-
-                self.expect(TokenKind::Comma)?;
-
-                let alignment = match self.expect_keyword()?.as_str() {
-                    "right" => Alignment::Right,
-                    "center" => Alignment::Center,
-                    "left" => Alignment::Left,
-                    _ => {
-                        return Err(Error::Language(LanguageError::new(
-                            self.peek().location().to_owned(),
-                            "expected 'right', 'center', or 'left' alignment",
+                            "expected 'row' or 'column' layout",
                         )));
                     }
                 };
 
                 Ok(Command::Load {
                     layout: layout,
-                    alignment: alignment,
                     location: start,
                 })
             }

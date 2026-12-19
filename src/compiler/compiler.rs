@@ -8,7 +8,7 @@ use crate::{
     compiler::{Page, PageCollection, PageID},
     config::BuildConfig,
     error::{Error, LanguageError},
-    parser::{Alignment, Command, Layout},
+    parser::{Command, Layout},
 };
 
 /// Convert a URL-like page path into a safe relative HTML file path.
@@ -172,32 +172,18 @@ impl Compiler {
             }
             Command::Load {
                 layout,
-                alignment,
                 location: _,
             } => {
                 if let Some(p) = self.page_collection.get_page_mut(page) {
-                    let direction = match layout {
-                        Layout::Horizontal => "row",
-                        Layout::Vertical => "column",
-                    };
-
-                    let align_items = match alignment {
-                        Alignment::Left => "flex-start",
-                        Alignment::Center => "center",
-                        Alignment::Right => "flex-end",
-                    };
-
                     p.write(&format!(
                         concat!(
                             "<div style=\"",
                             "display: flex;",
                             "flex-direction: {};",
-                            "align-items: {};",
-                            "justify-content: {};",
                             "box-sizing: border-box;",
                             "\">"
                         ),
-                        direction, align_items, align_items
+                        layout,
                     ));
                 }
             }

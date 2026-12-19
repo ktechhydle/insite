@@ -2,28 +2,19 @@ use std::fmt::Display;
 
 use crate::lexer::Location;
 
-/// A layout value, either horizontal or vertical.
+/// A layout value, either row or column.
 #[derive(Debug, Clone)]
 pub enum Layout {
-    Vertical,
-    Horizontal,
+    Row,
+    Column,
 }
 
-/// An alignment value, either left, center, or right
-#[derive(Debug, Clone)]
-pub enum Alignment {
-    Left,
-    Right,
-    Center,
-}
-
-impl Display for Alignment {
+impl Display for Layout {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let _ = f.write_str(match self {
-            Alignment::Left => "left",
-            Alignment::Center => "center",
-            Alignment::Right => "right",
-        });
+        match self {
+            Self::Row => f.write_str("row")?,
+            Self::Column => f.write_str("column")?,
+        }
 
         Ok(())
     }
@@ -49,7 +40,6 @@ pub enum Command {
     },
     Load {
         layout: Layout,
-        alignment: Alignment,
         location: Location,
     },
     Store {

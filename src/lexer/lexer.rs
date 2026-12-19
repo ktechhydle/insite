@@ -9,19 +9,7 @@ const LETTERS: &str = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const LETTERS_DIGITS_SYMBOLS: &str =
     "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_";
 const KEYWORDS: &[&str] = &[
-    "page",
-    "section",
-    "ld",
-    "str",
-    "jmp",
-    "exp",
-    "md",
-    "mdf",
-    "horizontal",
-    "vertical",
-    "right",
-    "center",
-    "left",
+    "page", "section", "ld", "str", "jmp", "exp", "md", "mdf", "column", "row",
 ];
 
 /// An Insite Lexer.
