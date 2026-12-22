@@ -5,7 +5,7 @@ Insite is an assembly-like programming language for building static websites.
 ```asm
 ; define reusable routines
 .section navigation_bar:
-    ld horizontal, center ; load a layout
+    ld row ; load a layout
     md "# This is a website!" ; first-class markdown support
     exp
     md "[Go Home](/)"
@@ -14,7 +14,7 @@ Insite is an assembly-like programming language for building static websites.
 ; define individual pages
 .page "Home", "/" ; title, path
     jmp navigation_bar
-    ld vertical, center
+    ld column
     md "# Welcome to my home page!"
     str
 ```

@@ -4,7 +4,6 @@ You need to create an `index.site` and `insite.toml` file to begin compiling sit
 
 ```toml
 [build]
-output = "my/output/directory/" # path to your output directory
 name = "example_website" # name of your website 
 ```
 
@@ -72,15 +71,15 @@ Both sections and pages can contain layout definitions, via the `ld` and `str` k
 
 ```asm
 .page "Example", "/":
-    ld vertical, center
+    ld column
     md "This text is above the last line, and centered horizontally."
     md "This text is below the first line, and centered horizontally."
     str
 ```
 
-`ld` tells the compiler we are loading a layout definition. `ld` takes two arguments, layout and alignment. Layout can either be `vertical` or `horizontal`. Alignment can either be `left`, `center`, or `right`.
+`ld` tells the compiler we are loading a layout definition. By default, Insite uses a row/column style approach, where rows build elements horizontally and columns build elements vertically. 
 
-`str` tells the compiler we are storing a layout. Without a `str` line, the layout propagates all downward lines. `str` comes after any lines the layout should effect.
+`str` tells the compiler we are storing a layout. Any lines before a `str` command are stored in the loaded layout.
 
 *If a site layout appears incorrect, make sure every `ld` call has a `str` below it's content.*
 
@@ -90,7 +89,7 @@ Layouts can also be stretched or "spread out" with `exp`.
 
 ```asm
 .page "Example", "/":
-    ld horizontal, center
+    ld row
     md "This text is all the way to the left."
     exp
     md "This text is all the way to the right."

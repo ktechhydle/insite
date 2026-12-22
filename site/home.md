@@ -5,7 +5,7 @@ Insite is an assembly-like language for building simple websites in minutes, not
 ```
 ; reusable components
 .section nav_bar:
-    ld horizontal, left ; ui layout features
+    ld row ; ui layout features
     md "Welcome to Insite!"
     exp
     md "[Home](/)" ; first-class markdown support

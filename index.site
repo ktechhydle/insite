@@ -1,12 +1,12 @@
 .section nav_bar:
-    ld horizontal, left
+    ld row
     md "<a href=\"/insite\"><img src=\"/insite/icon-wide.svg\" width=\"100px\"/></a>"
     exp
     md "[Home](/insite) | [Documentation](/insite/docs)"
     str
 
 .section docs_index:
-    ld vertical, left
+    ld column
     md "#### Contents"
     md "[Install](/insite/docs/install)"
     md "[Creating](/insite/docs/creating)"
@@ -15,14 +15,14 @@
 
 .page "Home", "/":
     jmp nav_bar
-    ld horizontal, center
+    ld row
     mdf "site/home.md"
     md "<img src=\"/insite/icon.svg\" style=\"margin: 40px;\">"
     str
 
 .page "Documentation", "/docs/":
     jmp nav_bar
-    ld horizontal, left
+    ld row
     jmp docs_index
     mdf "site/documentation/docs.md"
     exp
@@ -30,7 +30,7 @@
 
 .page "Install", "/docs/install":
     jmp nav_bar
-    ld horizontal, left
+    ld row
     jmp docs_index
     mdf "site/documentation/install.md"
     exp
@@ -38,7 +38,7 @@
 
 .page "Creating", "/docs/creating":
     jmp nav_bar
-    ld horizontal, left
+    ld row
     jmp docs_index
     mdf "site/documentation/creating.md"
     exp
@@ -46,7 +46,7 @@
 
 .page "Configuring", "/docs/configuring":
     jmp nav_bar
-    ld horizontal, left
+    ld row
     jmp docs_index
     mdf "site/documentation/configuring.md"
     exp

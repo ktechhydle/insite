@@ -1,7 +1,6 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="X-UA-Compatible" content="ie=edge"><title>Creating</title><link rel="stylesheet" href="/insite/style.css"><link rel="icon" type="image/x-icon" href="/insite/icon.svg"></head><body><main><div style="display: flex;flex-direction: row;align-items: flex-start;justify-content: flex-start;box-sizing: border-box;"><div style="display: flex; flex-direction: column;"><p><a href="/insite"><img src="/insite/icon-wide.svg" width="100px"/></a></p></div><div style="flex-grow: 1;"></div><div style="display: flex; flex-direction: column;"><p><a href="/insite">Home</a> | <a href="/insite/docs">Documentation</a></p></div></div><div style="display: flex;flex-direction: row;align-items: flex-start;justify-content: flex-start;box-sizing: border-box;"><div style="display: flex;flex-direction: column;align-items: flex-start;justify-content: flex-start;box-sizing: border-box;"><div style="display: flex; flex-direction: column;"><h4>Contents</h4></div><div style="display: flex; flex-direction: column;"><p><a href="/insite/docs/install">Install</a></p></div><div style="display: flex; flex-direction: column;"><p><a href="/insite/docs/creating">Creating</a></p></div><div style="display: flex; flex-direction: column;"><p><a href="/insite/docs/configuring">Configuring</a></p></div></div><div style="display: flex; flex-direction: column;"><h2>Creating Sites</h2>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="X-UA-Compatible" content="ie=edge"><title>Creating</title><link rel="stylesheet" href="/insite/style.css"><link rel="icon" type="image/x-icon" href="/insite/icon.svg"></head><body><main><div style="display: flex;flex-direction: row;box-sizing: border-box;"><div style="display: flex; flex-direction: column;"><p><a href="/insite"><img src="/insite/icon-wide.svg" width="100px"/></a></p></div><div style="flex-grow: 1;"></div><div style="display: flex; flex-direction: column;"><p><a href="/insite">Home</a> | <a href="/insite/docs">Documentation</a></p></div></div><div style="display: flex;flex-direction: row;box-sizing: border-box;"><div style="display: flex;flex-direction: column;box-sizing: border-box;"><div style="display: flex; flex-direction: column;"><h4>Contents</h4></div><div style="display: flex; flex-direction: column;"><p><a href="/insite/docs/install">Install</a></p></div><div style="display: flex; flex-direction: column;"><p><a href="/insite/docs/creating">Creating</a></p></div><div style="display: flex; flex-direction: column;"><p><a href="/insite/docs/configuring">Configuring</a></p></div></div><div style="display: flex; flex-direction: column;"><h2>Creating Sites</h2>
 <p>You need to create an <code>index.site</code> and <code>insite.toml</code> file to begin compiling sites. Inside <code>insite.toml</code>, add the following:</p>
 <pre><code class="language-toml">[build]
-output = &quot;my/output/directory/&quot; # path to your output directory
 name = &quot;example_website&quot; # name of your website 
 </code></pre>
 <p>The <code>insite.toml</code> file is configures how the Insite compiler builds a site. More information on configuring your <code>insite.toml</code> can be found <a href="/insite/docs/configuring">here</a>.</p>
@@ -47,18 +46,18 @@ jmp my_routine
 <h3>Layouts</h3>
 <p>Both sections and pages can contain layout definitions, via the <code>ld</code> and <code>str</code> keywords.</p>
 <pre><code class="language-asm">.page &quot;Example&quot;, &quot;/&quot;:
-    ld vertical, center
+    ld column
     md &quot;This text is above the last line, and centered horizontally.&quot;
     md &quot;This text is below the first line, and centered horizontally.&quot;
     str
 </code></pre>
-<p><code>ld</code> tells the compiler we are loading a layout definition. <code>ld</code> takes two arguments, layout and alignment. Layout can either be <code>vertical</code> or <code>horizontal</code>. Alignment can either be <code>left</code>, <code>center</code>, or <code>right</code>.</p>
-<p><code>str</code> tells the compiler we are storing a layout. Without a <code>str</code> line, the layout propagates all downward lines. <code>str</code> comes after any lines the layout should effect.</p>
+<p><code>ld</code> tells the compiler we are loading a layout definition. By default, Insite uses a row/column style approach, where rows build elements horizontally and columns build elements vertically.</p>
+<p><code>str</code> tells the compiler we are storing a layout. Any lines before a <code>str</code> command are stored in the loaded layout.</p>
 <p><em>If a site layout appears incorrect, make sure every <code>ld</code> call has a <code>str</code> below it's content.</em></p>
 <h3>Expander</h3>
 <p>Layouts can also be stretched or &quot;spread out&quot; with <code>exp</code>.</p>
 <pre><code class="language-asm">.page &quot;Example&quot;, &quot;/&quot;:
-    ld horizontal, center
+    ld row
     md &quot;This text is all the way to the left.&quot;
     exp
     md &quot;This text is all the way to the right.&quot;
