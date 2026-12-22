@@ -1,17 +1,16 @@
-use std::{fs, path::PathBuf, thread::panicking};
+use std::{fs, path::PathBuf};
 
 use markdown::{CompileOptions, Options};
 
 use crate::{
     config::BuildConfig,
     error::{Error, LanguageError},
-    lexer::{Location, Token, TokenKind},
+    lexer::{Token, TokenKind},
     parser::{Command, Layout},
 };
 
 /// An Insite parser.
 pub struct Parser {
-    filename: PathBuf,
     config: BuildConfig,
     tokens: Vec<Token>,
     index: usize,
@@ -20,12 +19,10 @@ pub struct Parser {
 impl Parser {
     /// Constructs a new `Parser` object.
     ///
-    /// - `filename`: the name of the parsed file
     /// - `config`: the build configuration
     /// - `tokens`: the token stream to parse
-    pub fn new(filename: &PathBuf, config: &BuildConfig, tokens: &[Token]) -> Self {
+    pub fn new(config: &BuildConfig, tokens: &[Token]) -> Self {
         Self {
-            filename: filename.to_owned(),
             config: config.to_owned(),
             tokens: tokens.to_vec(),
             index: 0,

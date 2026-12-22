@@ -38,11 +38,11 @@ pub enum TokenKind {
 impl Display for TokenKind {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let _ = f.write_str(match self {
-            TokenKind::Integer { value } => "integer",
-            TokenKind::Float { value } => "float",
-            TokenKind::String { value } => "string",
+            TokenKind::Integer { value: _ } => "integer",
+            TokenKind::Float { value: _ } => "float",
+            TokenKind::String { value: _ } => "string",
             TokenKind::Keyword { value } => value,
-            TokenKind::Indentifier { value } => "indentifier",
+            TokenKind::Indentifier { value: _ } => "indentifier",
             TokenKind::Dot => ".",
             TokenKind::Colon => ":",
             TokenKind::Comma => ",",

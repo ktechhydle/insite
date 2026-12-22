@@ -105,7 +105,7 @@ fn build(filename: &PathBuf, config: &BuildConfig, dev_mode: bool) -> Result<(),
     let mut lexer = Lexer::new(&filename, &contents);
     let tokens = lexer.run()?;
 
-    let mut parser = Parser::new(&filename, &config, &tokens);
+    let mut parser = Parser::new(&config, &tokens);
     let commands = parser.parse()?;
 
     let mut compiler = Compiler::new(&config, dev_mode);

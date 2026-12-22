@@ -8,7 +8,7 @@ use crate::{
     compiler::{Page, PageCollection, PageID},
     config::BuildConfig,
     error::{Error, LanguageError},
-    parser::{Command, Layout},
+    parser::Command,
 };
 
 /// Convert a URL-like page path into a safe relative HTML file path.
@@ -159,14 +159,14 @@ impl Compiler {
                 name,
                 path,
                 children,
-                location,
+                location: _,
             } => {
                 self.page_command(&name, &path, children)?;
             }
             Command::Section {
                 name,
                 children,
-                location,
+                location: _,
             } => {
                 self.section_command(&name, children);
             }
@@ -187,7 +187,7 @@ impl Compiler {
                     ));
                 }
             }
-            Command::Store { location } => {
+            Command::Store { location: _ } => {
                 if let Some(p) = self.page_collection.get_page_mut(page) {
                     p.write("</div>");
                 }
@@ -204,7 +204,7 @@ impl Compiler {
                     )));
                 }
             }
-            Command::Markdown { html, location } => {
+            Command::Markdown { html, location: _ } => {
                 if let Some(p) = self.page_collection.get_page_mut(page) {
                     // markdown is treated as a vertically stack section of text
                     // always put inside a vertical layout unless specified otherwise
@@ -218,7 +218,7 @@ impl Compiler {
                     });
                 }
             }
-            Command::Expand { location } => {
+            Command::Expand { location: _ } => {
                 if let Some(p) = self.page_collection.get_page_mut(page) {
                     p.write("<div style=\"flex-grow: 1;\"></div>");
                 }
