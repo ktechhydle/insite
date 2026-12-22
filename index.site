@@ -16,8 +16,10 @@
 .page "Home", "/":
     jmp nav_bar
     ld row
+    exp
     mdf "site/home.md"
     md "<img src=\"/insite/icon.svg\" style=\"margin: 40px;\">"
+    exp
     str
 
 .page "Documentation", "/docs/":
