@@ -3,7 +3,7 @@
 Create a clone of the GitHub repository:
 
 ```sh
-git clone https://github.com/Hydle-Research-Group/insite.git
+git clone https://github.com/ktechhydle/insite.git
 ```
 
 And `cd` into it.

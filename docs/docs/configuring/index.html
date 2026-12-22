@@ -3,69 +3,52 @@
 <h2><code>build</code></h2>
 <p><code>build</code> configures a site's build settings.</p>
 <pre><code class="language-toml">[build]
-# build attributes here...
+name = &quot;my-site&quot;
+output = &quot;docs&quot;
+create-gitignore = false
 </code></pre>
 <h3>Attributes</h3>
 <h4><code>name</code> <em>string, default: &quot;&quot;</em></h4>
 <p>The name of the site.</p>
-<pre><code class="language-toml">[build]
-name = &quot;my-site&quot;
-</code></pre>
 <h4><code>output</code> <em>string, default: &quot;output&quot;</em></h4>
-<p>The output directory of the site.</p>
-<pre><code class="language-toml">[build]
-output = &quot;docs&quot;
-</code></pre>
+<p>The build output directory of the site.</p>
 <h4><code>create-gitignore</code> <em>bool, default: true</em></h4>
 <p>Create a <code>.gitignore</code> file and add <code>build.output</code> to it.</p>
-<pre><code class="language-toml">[build]
-create-gitignore = false
-</code></pre>
+<p>If the <code>.gitignore</code> file already exists, <code>build.output</code> is appended to it.</p>
 <h2><code>resources</code></h2>
 <p><code>resources</code> configures a site's resources.</p>
 <pre><code class="language-toml">[resources]
-# resource attributes here...
+favicon = &quot;path/to/my/favicon.png&quot;
+stylesheet = &quot;path/to/my/stylesheet.css&quot;
+assets = [&quot;path/to/an/icon.png&quot;, &quot;this/is/an/image.jpeg&quot;]
 </code></pre>
 <h3>Attributes</h3>
 <h4><code>favicon</code> <em>string, default: &quot;&quot;</em></h4>
 <p>Path to the site's favicon file. <em>The favicon is bundled with the site by the compiler.</em></p>
-<pre><code class="language-toml">[resources]
-favicon = &quot;path/to/my/favicon.png&quot;
-</code></pre>
 <h4><code>stylesheet</code> <em>string, default: &quot;&quot;</em></h4>
 <p>Path to the site's CSS stylesheet file. <em>The stylesheet is bundled with the site by the compiler.</em></p>
-<pre><code class="language-toml">[resources]
-stylesheet = &quot;path/to/my/stylesheet.css&quot;
-</code></pre>
 <h4><code>assets</code> <em>array, default: []</em></h4>
 <p>An array of files to bundle with the site. <em>The files are placed in the root directory (<code>/</code>) of the site.</em></p>
-<pre><code class="language-toml">[resources]
-assets = [&quot;path/to/an/icon.png&quot;, &quot;this/is/an/image.jpeg&quot;]
-</code></pre>
 <h2><code>compiler</code></h2>
 <p><code>compiler</code> configures the Insite compiler.</p>
 <pre><code class="language-toml">[compiler]
-# compiler attributes here...
+allow-markdown-html = false
+allow-markdown-layout = false
+allow-path-appending = false
+allow-gfm = true
+allow-latex = false
 </code></pre>
 <h3>Attributes</h3>
 <h4><code>allow-markdown-html</code> <em>bool, default: false</em></h4>
 <p>Allow HTML inside of markdown content.</p>
-<pre><code class="language-toml">[compiler]
-allow-markdown-html = true
-</code></pre>
 <h4><code>allow-markdown-layout</code> <em>bool, default: false</em></h4>
-<p>Allow markdown content to follow the layout of parent elements, rather than creating it's own vertical layout (expected behaviour).</p>
-<pre><code class="language-toml">[compiler]
-allow-markdown-html = true
-</code></pre>
+<p>Allow markdown content to follow the layout of parent elements.</p>
+<p>By default, any markdown content is placed in it's own vertical layout (expected behaviour). Enabling <code>allow-markdown-layout</code> will disable the layout placement of markdown.</p>
 <h4><code>allow-path-appending</code> <em>bool, default: false</em></h4>
 <p>Append the <code>build.name</code> attribute to assets like favicons and stylesheets. <em>For better GitHub pages compatibility, set this to <code>true</code></em></p>
-<pre><code class="language-toml">[compiler]
-allow-path-appending = true
-</code></pre>
 <h4><code>allow-gfm</code> <em>bool, default: true</em></h4>
 <p>Allow the use of <a href="https://github.github.com/gfm/">GitHub Flavored Markdown (GFM)</a>.</p>
-<pre><code class="language-toml">[compiler]
-allow-gfm = false
-</code></pre>
+<h4><code>allow-latex</code> <em>bool, default: false</em></h4>
+<p>Enable the <a href="https://www.mathjax.org/">MathJax library</a>, allowing use of LaTeX expressions in site content.</p>
+<p>If enabled, LaTeX expressions like <code>$x = y$</code> will render as standard equations.</p>
 </div><div style="flex-grow: 1;"></div></div></main></body></html>
