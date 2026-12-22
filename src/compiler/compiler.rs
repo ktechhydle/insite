@@ -274,10 +274,29 @@ impl Compiler {
         } else {
             ""
         };
+        let latex_script = if self.config.allow_latex {
+            concat!(
+                "<script>",
+                "MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }, svg: { fontCache: 'global' } };",
+                "</script>",
+                r#"<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>"#
+            )
+        } else {
+            ""
+        };
 
-        p.write(&format!(
-            r#"<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="X-UA-Compatible" content="ie=edge"><title>{name}</title>{stylesheet}{favicon}</head>{dev_script}<body><main>"#
-        ));
+        p.write(&format!(concat!(
+            "<!DOCTYPE html>",
+            r#"<html lang="en">"#,
+            "<head>",
+            r#"<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">"#,
+            r#"<meta http-equiv="X-UA-Compatible" content="ie=edge">"#,
+            "<title>{}</title>",
+            "{}{}{}{}",
+            "</head>",
+            "<body>",
+            "<main>"
+        ), name, stylesheet, favicon, dev_script, latex_script));
 
         for child in children {
             self.execute_command(child, &id)?;

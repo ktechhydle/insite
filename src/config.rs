@@ -15,6 +15,7 @@ pub struct BuildConfig {
     pub allow_markdown_layout: bool,
     pub allow_path_appending: bool,
     pub allow_gfm: bool,
+    pub allow_latex: bool,
 }
 
 impl BuildConfig {
@@ -101,6 +102,10 @@ impl BuildConfig {
             if let Some(allow_gfm) = compiler.get("allow-gfm").and_then(Value::as_bool) {
                 config.allow_gfm = allow_gfm;
             }
+
+            if let Some(allow_latex) = compiler.get("allow-latex").and_then(Value::as_bool) {
+                config.allow_latex = allow_latex;
+            }
         }
 
         Ok(config)
@@ -120,6 +125,7 @@ impl Default for BuildConfig {
             allow_markdown_layout: false,
             allow_path_appending: false,
             allow_gfm: true,
+            allow_latex: false,
         }
     }
 }
