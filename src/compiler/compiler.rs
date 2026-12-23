@@ -176,13 +176,7 @@ impl Compiler {
             } => {
                 if let Some(p) = self.page_collection.get_page_mut(page) {
                     p.write(&format!(
-                        concat!(
-                            "<div style=\"",
-                            "display: flex;",
-                            "flex-direction: {};",
-                            "box-sizing: border-box;",
-                            "\">"
-                        ),
+                        r#"<div style="display: flex; flex-direction: {}; box-sizing: border-box;">"#,
                         layout,
                     ));
                 }
@@ -212,7 +206,7 @@ impl Compiler {
                         html
                     } else {
                         format!(
-                            "<div style=\"display: flex; flex-direction: column;\">{}</div>",
+                            r#"<div style="display: flex; flex-direction: column;">{}</div>"#,
                             html
                         )
                     });
@@ -220,7 +214,7 @@ impl Compiler {
             }
             Command::Expand { location: _ } => {
                 if let Some(p) = self.page_collection.get_page_mut(page) {
-                    p.write("<div style=\"flex-grow: 1;\"></div>");
+                    p.write(r#"<div style="flex-grow: 1;"></div>"#);
                 }
             }
         }
