@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 
-$Repo = "ktechydle/insite"
+$Repo = "ktechhydle/insite"
 $InstallDir = "$env:LOCALAPPDATA\Programs\insite"
 
 # Detect architecture
