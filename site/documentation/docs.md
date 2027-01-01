@@ -8,8 +8,6 @@ The documentation is updated according to changes or additions on Insite, so exp
 
 Information on installing Insite is available [here](/insite/docs/install).
 
-Note that Insite is not available as a distributed binary (yet). You will have to compile it yourself via the [Rust compiler](https://rust-lang.org/tools/install/).
-
 ### Creating Sites
 
 Information on creating websites with Insite is available [here](/insite/docs/creating).

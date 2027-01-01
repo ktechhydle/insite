@@ -1,17 +1,36 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="X-UA-Compatible" content="ie=edge"><title>Install</title><link rel="stylesheet" href="/insite/style.css"><link rel="icon" type="image/x-icon" href="/insite/icon.svg"></head><body><main><div style="display: flex; flex-direction: row; box-sizing: border-box;"><div style="display: flex; flex-direction: column;"><p><a href="/insite"><img src="/insite/icon-wide.svg" width="100px"/></a></p></div><div style="flex-grow: 1;"></div><div style="display: flex; flex-direction: column;"><p><a href="/insite">Home</a> | <a href="/insite/docs">Documentation</a></p></div></div><div style="display: flex; flex-direction: row; box-sizing: border-box;"><div style="display: flex; flex-direction: column; box-sizing: border-box;"><div style="display: flex; flex-direction: column;"><h4>Contents</h4></div><div style="display: flex; flex-direction: column;"><p><a href="/insite/docs/install">Install</a></p></div><div style="display: flex; flex-direction: column;"><p><a href="/insite/docs/creating">Creating</a></p></div><div style="display: flex; flex-direction: column;"><p><a href="/insite/docs/configuring">Configuring</a></p></div></div><div style="display: flex; flex-direction: column;"><h2>Installing Insite</h2>
-<p>Create a clone of the GitHub repository:</p>
-<pre><code class="language-sh">git clone https://github.com/ktechhydle/insite.git
+<p>Insite can be installed from a terminal, or built manually.</p>
+<h3>Windows</h3>
+<p>Paste the following into a PowerShell terminal:</p>
+<pre><code class="language-sh">irm https://raw.githubusercontent.com/ktechydle/insite/main/install.ps1 | iex
 </code></pre>
-<p>And <code>cd</code> into it.</p>
-<h3>Running</h3>
-<p>Make sure you have the <a href="https://rust-lang.org/tools/install/">Rust compiler</a> and Cargo package manager installed.</p>
+<p>This will install Insite and add it to your system PATH.</p>
+<h3>Linux &amp; MacOS</h3>
+<p>Paste the following into a terminal:</p>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/ktechydle/insite/main/install.sh | bash
+</code></pre>
+<p>This will install Insite at <code>~/.local/bin</code>.</p>
+<h3>Compiling Insite Yourself</h3>
+<p>Create a clone of the GitHub repository and <code>cd</code> into it:</p>
+<pre><code class="language-sh">git clone https://github.com/ktechhydle/insite.git &amp;&amp; cd insite/
+</code></pre>
+<p><em>Make sure you have the <a href="https://rust-lang.org/tools/install/">Rust compiler</a> and Cargo package manager installed.</em></p>
+<p>Build the executable with <code>cargo</code>:</p>
+<pre><code class="language-sh">cargo build --release 
+</code></pre>
+<p>The executable will then be available at <code>target/release/insite</code>.</p>
+<h3>Using <code>insite</code></h3>
+<p>The <code>insite</code> command is how sites are built, tested, and ran.</p>
 <p>To build a site, use:</p>
-<pre><code class="language-sh">cargo run -- build
+<pre><code class="language-sh">insite build
 </code></pre>
 <p>To build a site into a specified path, use:</p>
-<pre><code class="language-sh">cargo run -- build --release &lt;PATH&gt;
+<pre><code class="language-sh">insite build --release &lt;PATH&gt;
 </code></pre>
 <p>To develop a site and start a webserver, use:</p>
-<pre><code class="language-sh">cargo run -- dev
+<pre><code class="language-sh">insite dev
+</code></pre>
+<p>To check the version of Insite installed, use:</p>
+<pre><code class="language-sh">insite --version
 </code></pre>
 </div><div style="flex-grow: 1;"></div></div></main></body></html>
