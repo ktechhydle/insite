@@ -49,9 +49,9 @@ An `index.site` file can contain multiple `section` definitions, too. `section` 
 ```
 
 - `.section` tells the compiler a routine is being defined
-- `my_routine` is the name of the routing, a variable
+- `my_routine` is the name of the routine, a variable
 
-Every time a `jmp <routine name>` line is seen, the compiler briefly jumps to that routine definition, executing it as if it where apart of the line itself.
+Every time a `jmp <routine name>` line is seen, the compiler briefly jumps to that routine definition, building the site as if it were apart of the line itself.
 
 ### Using Markdown
 
