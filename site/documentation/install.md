@@ -7,7 +7,7 @@ Insite can be installed from a terminal, or built manually.
 Paste the following into a PowerShell terminal:
 
 ```sh
-irm https://raw.githubusercontent.com/ktechydle/insite/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/ktechydle/insite/refs/heads/main/install.ps1 | iex
 ```
 
 This will install Insite and add it to your system PATH. 
@@ -17,7 +17,7 @@ This will install Insite and add it to your system PATH.
 Paste the following into a terminal:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ktechydle/insite/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ktechhydle/insite/refs/heads/main/install.sh | bash
 ```
 
 This will install Insite at `~/.local/bin`.
